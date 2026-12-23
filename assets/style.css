@@ -1,0 +1,98 @@
+/* 色:夜の空・街灯・黒いふち(ゲームの絵と同じ太いふちどり) */
+:root {
+  --night: #1c1540; --deep: #130e2e; --ink: #0a0719; --panel: #2a2158;
+  --text: #f1edff; --soft: #c2b8ea; --lamp: #ffd68a;
+  --imp: #ff6b6b; --crew: #8cd9ff; --neu: #ccb3ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { background: var(--night); color: var(--text); font: 500 1.0625rem/1.85 "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; }
+p, dd { word-break: auto-phrase; text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+ul { list-style: none; }
+h1, h3 { font-family: "Dela Gothic One", "Hiragino Kaku Gothic StdN", sans-serif; font-weight: 400; line-height: 1.15; }
+a { color: inherit; }
+a:focus-visible { outline: 4px solid var(--lamp); outline-offset: 3px; }
+main, footer { width: min(1240px, 100% - 40px); margin-inline: auto; }
+
+/* 夜の街 */
+.hero { position: relative; height: clamp(300px, 40vw, 520px); overflow: hidden; background: var(--deep); }
+.city { position: absolute; left: 50%; top: 50%; width: max(114%, 1300px); translate: -50% -50%; }
+.city img { width: 100%; filter: saturate(.9); }
+.city::after { content: ""; position: absolute; inset: 0; background: #6457c4; mix-blend-mode: multiply; }
+.city i { position: absolute; z-index: 1; width: 13%; aspect-ratio: 1; translate: -50% -50%; mix-blend-mode: screen; background: radial-gradient(closest-side, #ffd68acc, #ff9d3b55 38%, transparent); animation: lamp .7s calc(.3s + var(--d)) both; }
+@keyframes lamp { 0% { opacity: 0; } 25% { opacity: 1; } 45% { opacity: .25; } 100% { opacity: 1; } }
+.hero::after { content: ""; position: absolute; inset: 0 0 -3px; background: linear-gradient(transparent 35%, var(--night) 97%); }
+.title { position: absolute; z-index: 2; inset: auto 0 clamp(20px, 3vw, 40px); width: min(1240px, 100% - 40px); margin-inline: auto; }
+.title h1 { font-size: clamp(2.5rem, 7.6vw, 6.25rem); -webkit-text-stroke: .14em var(--ink); paint-order: stroke fill; letter-spacing: -.01em; }
+.title p { font-weight: 900; font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.5; }
+
+/* 名簿:会議の画面の名札と同じ形 */
+.roster { display: grid; grid-template-columns: 1fr 2fr; gap: 26px 12px; padding: 14px 0 44px; }
+.team ul { display: grid; gap: 12px; }
+.team.crew ul { grid-template-columns: 1fr 1fr; }
+.team.neu ul { grid-template-columns: repeat(3, 1fr); }
+.team.crew { grid-column: 2; }
+.team.neu { grid-column: 1 / -1; }
+.team h2 { font-size: 1.125rem; font-weight: 900; margin-bottom: 8px; }
+.imp h2 { color: var(--imp); } .crew h2 { color: var(--crew); } .neu h2 { color: var(--neu); }
+.plate { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; background: #f3f1fb; color: var(--ink); border: 4px solid var(--ink); border-radius: 12px; font-weight: 900; font-size: 1.125rem; line-height: 1.3; text-decoration: none; transition: background-color .15s; }
+.plate img { width: 56px; height: 56px; object-fit: contain; background: var(--panel); border-radius: 8px; padding: 4px; flex: none; }
+.plate:hover { background: var(--c); }
+
+/* ついてくるバー */
+.bar { position: sticky; top: 10px; z-index: 5; display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 6px; background: var(--ink); border-radius: 16px; }
+.bar a { flex: 0 1 54px; padding: 6px; border-radius: 11px; }
+.bar img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.bar a:hover { background: var(--panel); }
+.bar a[aria-current] { background: color-mix(in srgb, var(--c) 45%, var(--ink)); }
+
+/* 役職 */
+.team-head { margin-top: 72px; padding-bottom: 12px; border-bottom: 4px solid currentColor; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
+.team-head.imp { color: var(--imp); } .team-head.crew { color: var(--crew); } .team-head.neu { color: var(--neu); }
+.team-head h2 { font-size: 1.625rem; font-weight: 900; line-height: 1.4; }
+.team-head p { color: var(--soft); }
+.role { padding: 52px 0 60px; }
+.team-head + .role { scroll-margin-top: 76px; }
+.role + .role { border-top: 2px solid var(--panel); }
+.lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: center; }
+.photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 5px solid var(--ink); border-radius: 18px; background: var(--deep); }
+.role h3 { color: var(--c); font-size: clamp(2rem, 3.7vw, 2.875rem); -webkit-text-stroke: .16em var(--ink); paint-order: stroke fill; word-break: keep-all; }
+.say { font-weight: 900; font-size: 1.1875rem; line-height: 1.6; margin: 8px 0 14px; }
+dl { margin-top: 18px; display: grid; gap: 12px; }
+dl div { border-left: 5px solid var(--c); padding-left: 14px; }
+dt { font-weight: 900; line-height: 1.5; }
+dd { color: var(--soft); line-height: 1.7; }
+.skills { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px 36px; }
+.skills li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: start; max-width: 620px; }
+.skills img { width: 76px; height: 76px; object-fit: contain; }
+h4 { font-size: 1.1875rem; font-weight: 900; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+kbd { font: 700 .875rem/1 "Zen Maru Gothic", sans-serif; color: var(--ink); background: #f3f1fb; border-radius: 6px; padding: 5px 9px; box-shadow: 0 3px 0 #9d92c9; }
+.skills p { color: var(--soft); line-height: 1.75; margin-top: 4px; }
+
+footer { border-top: 2px solid var(--panel); padding: 28px 0 48px; color: var(--soft); font-size: .875rem; line-height: 1.75; }
+footer p { max-width: 74ch; }
+footer p + p { margin-top: 10px; }
+
+@media (max-width: 860px) {
+  .roster { grid-template-columns: 1fr; gap: 20px; }
+  .team.crew { grid-column: auto; }
+  .lead { grid-template-columns: 1fr; gap: 22px; }
+  .role { padding: 38px 0 44px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 1rem; }
+  html { scroll-padding-top: 72px; }
+  main, footer, .title { width: calc(100% - 28px); }
+  .team .plate { width: 100%; }
+  .team.imp ul, .team.crew ul, .team.neu ul { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .team-head + .role { scroll-margin-top: 124px; }
+  .plate { font-size: .8125rem; gap: 7px; padding: 5px 6px 5px 5px; border-width: 3px; }
+  .plate img { width: 40px; height: 40px; padding: 2px; }
+  .bar { gap: 0; padding: 4px; }
+  .bar a { padding: 5px; }
+  .skills { grid-template-columns: 1fr; gap: 20px; }
+  .skills li { grid-template-columns: 60px 1fr; gap: 14px; }
+  .skills img { width: 60px; height: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .city i { animation: none; } .plate { transition: none; } }
