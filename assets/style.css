@@ -41,8 +41,8 @@ main, footer { width: min(1240px, 100% - 40px); margin-inline: auto; }
 .plate:hover { background: var(--c); }
 
 /* ついてくるバー */
-.bar { position: sticky; top: 10px; z-index: 5; display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 6px; background: var(--ink); border-radius: 16px; }
-.bar a { flex: 0 1 54px; padding: 6px; border-radius: 11px; }
+.bar { position: sticky; top: 10px; z-index: 5; display: flex; gap: 4px; width: fit-content; max-width: 100%; margin: 0 auto; padding: 6px; background: var(--ink); border-radius: 16px; overflow-x: auto; scrollbar-width: none; }
+.bar a { flex: 0 0 54px; padding: 6px; border-radius: 11px; }
 .bar img { width: 100%; aspect-ratio: 1; object-fit: contain; }
 .bar a:hover { background: var(--panel); }
 .bar a[aria-current] { background: color-mix(in srgb, var(--c) 45%, var(--ink)); }
@@ -92,7 +92,7 @@ footer p + p { margin-top: 10px; }
   .team-head + .role { scroll-margin-top: 124px; }
   .plate { font-size: min(.8125rem, 3.25vw); gap: 7px; padding: 5px 6px 5px 5px; border-width: 3px; }
   .plate img { width: 40px; height: 40px; padding: 2px; }
-  .bar { gap: 0; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+  .bar { gap: 0; padding: 4px; }
   .bar a { flex: 0 0 42px; padding: 5px; }
   .skills { grid-template-columns: 1fr; gap: 20px; }
   .skills li { grid-template-columns: 60px 1fr; gap: 14px; }
